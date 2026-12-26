@@ -432,7 +432,6 @@ juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
     return new VocalWeedChopAudioProcessor();
 }
-{
     const int len = capturedLength.load();
     auto tempFile = juce::File::getSpecialLocation (juce::File::tempDirectory)
                         .getChildFile ("StickkyStutter_Capture.wav");
