@@ -432,7 +432,6 @@ juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
     return new VocalWeedChopAudioProcessor();
 }
-juce::File VocalWeedChopAudioProcessor::exportCaptureToTempWav()
 {
     const int len = capturedLength.load();
     auto tempFile = juce::File::getSpecialLocation (juce::File::tempDirectory)
