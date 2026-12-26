@@ -186,7 +186,11 @@ void VocalWeedChopAudioProcessorEditor::drawWaveformLane (juce::Graphics& g, juc
     g.setColour (juce::Colour (0x3349f59d));
     g.fillRect (sx, lane.getY() + 2, juce::jmax (4, ex - sx), lane.getHeight() - 4);
     g.setColour (juce::Colour (0xff6dffb4));
-    g.drawRect (sx, lane.getY() + 2, juce::jmax (4, ex - sx), lane.getHeight() - 4, 1.5f);
+  const int boxW = juce::jmax (4, ex - sx);
+g.setColour (juce::Colour (0x3349f59d));
+g.fillRect (sx, lane.getY() + 2, boxW, lane.getHeight() - 4);
+g.setColour (juce::Colour (0xff6dffb4));
+g.drawRect (sx, lane.getY() + 2, boxW, lane.getHeight() - 4, 1);
 
     if (audioProcessor.isPlaying())
     {
