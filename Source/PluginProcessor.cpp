@@ -432,3 +432,25 @@ juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
     return new VocalWeedChopAudioProcessor();
 }
+juce::File VocalWeedChopAudioProcessor::exportCaptureToTempWav()
+{
+    const int len = capturedLength.load();
+    auto tempFile = juce::File::getSpecialLocation (juce::File::tempDirectory)
+                        .getChildFile ("StickkyStutter_Capture.wav");
+    if (len <= 0) return tempFile;
+
+    tempFile.deleteFile();
+    juce::WavAudioFormat wavFormat;
+    if (auto stream = tempFile.createOutputStream())
+    {
+        std::unique_ptr<juce::AudioFormatWriter> writer (
+            wavFormat.createWriterFor (stream.get(), currentSampleRate, 2, 24, {}, 0));
+
+        if (writer != nullptr)
+        {
+            stream.release();
+            writer->writeFromAudioSampleBuffer (captureBuffer, 0, len);
+        }
+    }
+    return tempFile;
+}
